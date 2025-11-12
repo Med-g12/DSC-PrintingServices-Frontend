@@ -12,7 +12,7 @@ return new class extends Migration {
     {
         Schema::create('orders_table', function (Blueprint $table) {
             $table->bigIncrements('order_id');
-            $table->foreignId('discount_id')->constrained('discounts_table', 'discount_id')->cascadeOnDelete();
+            $table->foreignId('discount_id')->nullable()->constrained('discounts_table', 'discount_id')->cascadeOnDelete();
             $table->foreignId('user_id')->constrained('users_table', 'user_id')->cascadeOnDelete();
             $table->string('courier');
             $table->date('order_date');

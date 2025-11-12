@@ -22,6 +22,10 @@ class UserModel extends Model
         "password",
     ];
 
+    protected $hidden = [
+        'password',
+    ];
+
     public function setPasswordAttribute($value)
     {
         $this->attributes['password'] = bcrypt($value);
@@ -32,5 +36,10 @@ class UserModel extends Model
         $this->attributes['first_name'] = ucfirst($value);
         $this->attributes['middle_name'] = ucfirst($value);
         $this->attributes['last_name'] = ucfirst($value);
+    }
+
+    public function order()
+    {
+        return $this->hasMany(OrdersModel::class, 'user_id', 'user_id');
     }
 }

@@ -21,6 +21,10 @@ class AdminModel extends Model
         'password',
     ];
 
+    protected $hidden = [
+        'password',
+    ];
+
     // When defining a mutator, the attribute should match the function name
     public function setPasswordAttribute($value)
     {

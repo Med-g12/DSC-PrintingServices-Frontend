@@ -14,6 +14,7 @@ return new class extends Migration {
             $table->bigIncrements('discount_id');
             $table->double('discount_amount');
             $table->string('discount_name');
+            $table->string('discount_code');
             $table->date('date_valid');
             $table->timestamps();
         });

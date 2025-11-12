@@ -14,7 +14,9 @@ return new class extends Migration {
             $table->unsignedBigInteger('payment_id');
             $table->foreignId('order_id')->constrained('orders_table', 'order_id')->cascadeOnDelete();
             $table->double('payment_amount');
+            $table->double('amount_paid');
             $table->date('payment_date');
+            $table->string('reference_number');
         });
     }
 
