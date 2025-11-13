@@ -19,15 +19,17 @@ class AuthenticationServices
     {
         foreach ($this->services as $service) {
             $account = $service->login($data);
+
             if ($account) {
                 $token = $account->createToken("login_token")->plainTextToken;
 
                 return response()->json([
                     "message" => "Welcome, You are now logged in!",
-                    "token" => $token, // Login token for 
+                    "token" => $token,
                     "user" => [
                         "first_name" => $account->first_name,
-                        "last_name" => $account->last_name
+                        "last_name" => $account->last_name,
+                        "role" => $account->role
                     ]
                 ]);
             }
@@ -37,11 +39,20 @@ class AuthenticationServices
 
     public function register(array $data)
     {
+        $role = strtolower($data['role'] ?? 'user');
+
         foreach ($this->services as $service) {
-            $account = $service->register($data);
-            if ($account) {
-                return response()->json(['message' => 'Account successfully registered!'], 200);
+
+            if ($service->Role($role)) {
+                $account = $service->register($data);
+                if ($account) {
+                    return response()->json([
+                        'message' => strtoupper($role) . ' Account successfully registered!',
+                        "role" => $role
+                    ], 200);
+                }
             }
+
         }
         return response()->json(['message' => 'An error occured'], 400);
     }

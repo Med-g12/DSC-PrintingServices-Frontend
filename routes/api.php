@@ -1,9 +1,10 @@
 <?php
 
-use App\Http\Controllers\AuthController;
 use Illuminate\Http\Request;
 use App\Models\ProductsModel;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\OrderController;
 use App\Http\Controllers\AdminModelController;
 use App\Http\Controllers\ProductsModelController;
 
@@ -16,7 +17,11 @@ use App\Http\Controllers\ProductsModelController;
 // Admin Routes
 Route::post('/account_registration', [AuthController::class, 'AuthRegister']);
 Route::post('/account_login', [AuthController::class, 'AuthLogin']);
-Route::post('/account_logout', [AuthController::class, 'AuthLogout'])->middleware('auth:sanctum');
+
+Route::middleware('auth:sanctum')->group(function () {
+    Route::post('/account_logout', [AuthController::class, 'AuthLogout'])->middleware('auth:sanctum');
+    Route::post('/admin_account_registration', [AuthController::class, 'AdminAuthRegister']);
+});
 
 //Product Routes
 Route::middleware('auth:sanctum')->group(function () {
@@ -24,7 +29,13 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::patch('/update_product/{id}', [ProductsModelController::class, 'editProduct']);
     Route::get('/getAllProducts', [ProductsModelController::class, 'getAllProducts']);
     Route::get('/getProduct/{id}', [ProductsModelController::class, 'getProduct']);
+
 });
+
+Route::middleware('auth:sanctum')->group(function () {
+    Route::post('/place_order', [OrderController::class, 'ProductOrder']);
+});
+
 
 // REMOVE UNUSED CLASSES AND FILES
 // REFINEMENT OF DECLARED METHODS ESPECIALLY IN THE ADMIN SIDE

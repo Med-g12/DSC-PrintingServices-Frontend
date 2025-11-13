@@ -4,14 +4,14 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class UpdateProductRequest extends FormRequest
+class OrderRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
      */
     public function authorize(): bool
     {
-        if (auth()->check() && auth()->user() instanceof \App\Models\AdminModel) {
+        if (auth()->check() && auth()->user() instanceof \App\Models\UserModel) {
             return true;
         }
         return false;
@@ -25,11 +25,13 @@ class UpdateProductRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'product_name' => 'sometimes|string|max:255',
-            'product_description' => 'string|max:255',
-            'product_quantity' => 'sometimes|integer|min:0',
-            'product_price' => 'sometimes|numeric|min:0',
-            'product_image' => 'required|image|mimes:jpeg,png,jpg|max:2048'
+            "discount_id" => "nullable|exists:discounts_table,discount_id",
+            "user_id" => "required|exists:users_table,user_id",
+            "courier" => "required|string|max:255",
+            "order_date" => "required|date",
+            "total_price" => "required|numeric|min:0",
+            "status" => "sometimes|string|max:50",
+            "payment_method" => "required|string|max:100"
         ];
     }
 }

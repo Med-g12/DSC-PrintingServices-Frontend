@@ -12,11 +12,13 @@ class UserModel extends Model
     /** @use HasFactory<\Database\Factories\UserModelFactory> */
     use HasFactory, HasApiTokens;
 
-    protected $table = 'usertable';
+    protected $table = 'users_table';
+    protected $primaryKey = 'user_id';
     protected $fillable = [
         "first_name",
         "middle_name",
         "last_name",
+        "address",
         "mobile_number",
         "email",
         "password",

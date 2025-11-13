@@ -9,34 +9,12 @@ use App\Http\Requests\ProductListingRequests;
 
 class ProductsModelController extends Controller
 {
-    protected $tasks;
-    public function __construct(ProductTasks $tasks)
-    {
-        $this->tasks = $tasks;
-    }
 
-    public function addProducts(ProductListingRequests $request)
-    {
-        $item = $this->tasks->addItem($request->validated());
-        return response()->json(['message' => 'Product added successfully', 'item' => $item], 201);
-    }
 
-    public function editProduct($id, UpdateProductRequest $updaterequest)
-    {
-        $update = $this->tasks->updateItem($id, $updaterequest->validated());
-        return response()->json(['message' => 'Product updated successfully!', 'updatedItem' => $update]);
-    }
-
-    public function getAllProducts()
-    {
-        $products = $this->tasks->getProducts();
-        return response()->json(['message' => 'Products retrieved successfully', 'products' => $products], 200);
-    }
-
-    function getProduct($id)
-    {
-        $product = $this->tasks->getSpecificProduct($id)->pluck('product_image');
-        return response()->json(['message' => 'Products retrieved successfully', 'products' => $product], 200);
-    }
-
+    // DRE NIMO PANG TAWAGON TANAN METHODS BRO NGA NAA SA ADMIN PRODUCTS MANAGEMENT
+    // PAG GAMIT UG CONSTRUCTOR NGA MAG TAWAG SA ADMIN PRODUCT MGMT CLASS PARA MATAWAG NIMO TANAN FUNCTIONS
+    // TAPOS PAG GAMIT UG REQUEST BRO PARA MA VALIDATE ANG DATA NGA MOSULOD
+    // PARA SAD DLI SIYA HUGAW TANAN UG NAG FOLLOW SA SOLID PRINCIPLES
+    // MA STUDYHAN NIMO ANG REQUEST SA LARAVEL DOCU.
+    // NAA MAN SAD SAMPLE REQUEST NA GIBUHAT NAKO PARA SA REGISTRATION TANAWA NALANG.
 }

@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class OrdersPayment extends Model
 {
-    protected $table = 'orders_payment_table';
+    protected $table = 'orders_payments_table';
 
     protected $fillable = [
         "order_id",

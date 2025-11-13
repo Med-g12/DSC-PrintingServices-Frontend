@@ -11,12 +11,15 @@ class AdminModel extends Model
     /** @use HasFactory<\Database\Factories\AdminModelFactory> */
     use HasFactory, HasApiTokens;
 
-    protected $table = "admintable";
+    protected $table = "admin_table";
 
+    protected $primaryKey = 'admin_id';
     protected $fillable = [
         'first_name',
         'middle_name',
         'last_name',
+        "address",
+        'mobile_number',
         'email',
         'password',
     ];

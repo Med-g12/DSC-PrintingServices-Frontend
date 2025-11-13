@@ -15,9 +15,11 @@ return new class extends Migration {
             $table->string('first_name');
             $table->string('middle_name')->nullable();
             $table->string('last_name');
-            $table->string('mobile_numer')->unique();
+            $table->string('address');
+            $table->string('mobile_number')->unique();
             $table->string('email')->unique();
             $table->string('password');
+            $table->string('role')->default('admin');
             $table->timestamps();
         });
     }

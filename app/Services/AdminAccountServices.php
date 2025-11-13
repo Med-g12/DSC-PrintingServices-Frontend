@@ -23,7 +23,6 @@ class AdminAccountServices implements AuthServices
         return null;
     }
 
-    //
     public function register(array $data)
     {
         $user = AdminModel::create($data);
@@ -31,6 +30,11 @@ class AdminAccountServices implements AuthServices
             return $user;
         }
         return null;
+    }
+
+    public function Role($role)
+    {
+        return $role === 'admin';
     }
 
     public function logout()

@@ -15,8 +15,8 @@ return new class extends Migration {
             $table->foreignId('order_id')->constrained('orders_table', 'order_id')->cascadeOnDelete();
             $table->foreignId('product_id')->constrained('products_table', 'product_id')->cascadeOnDelete();
             $table->integer('quantity');
-            $table->double('item_price');
-            $table->double('subtotal');
+            $table->decimal('item_price', 10, 2);
+            $table->decimal('subtotal', 10, 2);
             $table->timestamps();
         });
     }

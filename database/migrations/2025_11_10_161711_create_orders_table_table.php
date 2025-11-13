@@ -14,7 +14,7 @@ return new class extends Migration {
             $table->bigIncrements('order_id');
             $table->foreignId('discount_id')->nullable()->constrained('discounts_table', 'discount_id')->cascadeOnDelete();
             $table->foreignId('user_id')->constrained('users_table', 'user_id')->cascadeOnDelete();
-            $table->string('courier');
+            $table->string('courier')->default('J&T');
             $table->date('order_date');
             $table->double('total_price');
             $table->string('status')->default('pending');

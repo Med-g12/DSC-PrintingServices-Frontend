@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\AdminRequestForm;
 use App\Http\Requests\LoginRequest;
 use App\Http\Requests\RegistrationRequestForm;
 use App\Services\AuthenticationServices;
@@ -26,6 +27,12 @@ class AuthController extends Controller
         $fields = $registrationRequest->validated();
         return $this->services->register($fields);
     }
+
+    // public function AdminAuthRegister(AdminRequestForm $registerAdminRequest)
+    // {
+    //     $fields = $registerAdminRequest->validated();
+    //     return $this->services->register($fields);
+    // }
 
     public function AuthLogout()
     {

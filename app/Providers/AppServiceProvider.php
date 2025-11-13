@@ -2,10 +2,11 @@
 
 namespace App\Providers;
 
-use App\Services\AuthenticationServices;
+use App\Services\SubAdminAccountServices;
 use App\Services\UserAccountServices;
 use App\Services\AdminAccountServices;
 use Illuminate\Support\ServiceProvider;
+use App\Services\AuthenticationServices;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -18,6 +19,7 @@ class AppServiceProvider extends ServiceProvider
             return new AuthenticationServices([
                 $app->make(UserAccountServices::class),
                 $app->make(AdminAccountServices::class),
+                $app->make(SubAdminAccountServices::class)
             ]);
         });
     }

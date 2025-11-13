@@ -11,7 +11,7 @@ return new class extends Migration {
     public function up(): void
     {
         Schema::create('orders_payments_table', function (Blueprint $table) {
-            $table->unsignedBigInteger('payment_id');
+            $table->bigIncrements('payment_id');
             $table->foreignId('order_id')->constrained('orders_table', 'order_id')->cascadeOnDelete();
             $table->double('payment_amount');
             $table->double('amount_paid');

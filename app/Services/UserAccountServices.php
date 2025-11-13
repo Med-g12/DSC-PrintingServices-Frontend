@@ -25,8 +25,19 @@ class UserAccountServices implements AuthServices
 
     public function register(array $data)
     {
+        $user = UserModel::create($data);
+        if ($user) {
+            return $user;
+        }
+        return null;
 
     }
+
+    public function Role($role)
+    {
+        return $role === 'user';
+    }
+
 
     public function logout()
     {

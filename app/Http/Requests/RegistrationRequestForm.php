@@ -25,9 +25,11 @@ class RegistrationRequestForm extends FormRequest
             'first_name' => 'required|string|max:255',
             'middle_name' => 'sometimes|string|max:255',
             'last_name' => 'required|string|max:255',
-            'mobile_number' => 'sometimes|string|max:15',
+            'address' => 'required|string|max:500',
+            'mobile_number' => 'required|string|max:15',
             'email' => 'required|string|max:100',
             'password' => 'required|string|max:255',
+            "role" => 'required|string|in:admin,user',
         ];
     }
 }
