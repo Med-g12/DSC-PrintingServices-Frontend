@@ -11,9 +11,9 @@ class AdminProductMgmt implements ProductManagementInterface, ProductViewerInter
     public function addProduct(array $data)
     {
         // Dire i-implement and sa pag add ug products bro. 
-        // Dapat naay image upload bro pero ang filepath lang ang ma save
+        // Dapat naay image upload bro pero ang filepcleaath lang ang ma save
         // Ma studyhan nimo na siya sa STORAGE part sa laravel docu
-    
+
 
     }
     public function updateProduct(int $id, array $data)
