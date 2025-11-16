@@ -25,19 +25,13 @@ Route::middleware('auth:sanctum')->group(function () {
 
 //Product Routes
 Route::middleware('auth:sanctum')->group(function () {
-    Route::post('/add_product', [ProductsModelController::class, 'addProducts']);
-    Route::patch('/update_product/{id}', [ProductsModelController::class, 'editProduct']);
+    Route::post('/add_product', [ProductsModelController::class, 'addProduct']);
+    Route::patch('/update_product/{id}', [ProductsModelController::class, 'updateProduct']);
+    Route::delete('/delete_product/{id}', [ProductsModelController::class, 'deleteProduct']);
     Route::get('/getAllProducts', [ProductsModelController::class, 'getAllProducts']);
-    Route::get('/getProduct/{id}', [ProductsModelController::class, 'getProduct']);
-
+    Route::get('/getAllProducts/product/{id}', [ProductsModelController::class, 'viewProductDetails']);
 });
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/place_order', [OrderController::class, 'ProductOrder']);
 });
-
-
-// REMOVE UNUSED CLASSES AND FILES
-// REFINEMENT OF DECLARED METHODS ESPECIALLY IN THE ADMIN SIDE
-// IMPROVE SECURITY MEASURES LIKE RATE LIMITING AND INPUT SANITIZATION
-// SEPARATE THE ACCOUNT REGISTRATION OF ADMIN AND USER
