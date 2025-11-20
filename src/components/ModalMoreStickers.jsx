@@ -46,7 +46,7 @@ const ModalMoreStickers = ({ sticker, onClose }) => {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className='border border-[#CCCCCC] rounded-2xl px-4'>
-                        <h2 className="text-xl font-bold my-7">Hologram</h2>
+                        <h2 className="text-xl font-bold my-7">{sticker.title}</h2>
                         <hr className="border-t border-gray-300 mb-4 -mx-4" />
                         <table className="w-full text-sm mb-5">
                             <thead >
