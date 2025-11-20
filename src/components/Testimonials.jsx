@@ -7,8 +7,9 @@ import customerVl from '../assets/customerVl.png'
 const Testimonials = () => {
   return (
     <div>
-        <h1 className='flex justify-center m-20 text-4xl font-bold'>What our Customers Say</h1>
-        <div className='m-[95px]'>
+        <h1 className="flex justify-center mt-10 mb-10 text-2xl sm:text-3xl md:text-4xl font-bold text-center px-4">What our Customers Say</h1>
+
+        <div>
             <div className="flex gap-4 justify-between pb-8">
                 <div className="flex flex-col items-center justify-center w-full max-w-[433px] h-[600px] bg-white shadow-lg rounded-[24px] overflow-hidden">
                     <p className="text-center pb-[90px] text-lg text-[#5A5A5A]">“The service was<br/> outstanding! Everything went<br/> smoothly, and I couldn’t be<br/> happier with the results.”</p>

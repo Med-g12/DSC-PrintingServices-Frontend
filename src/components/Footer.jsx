@@ -3,7 +3,7 @@ import footLogo from '../assets/footer-logo.png';
 
 const Footer = () => {
   return (
-    <div className="bg-black h-[550px] text-white text-md">
+    <div className="bg-black h-[550px] mt-30 text-white text-md">
         <div className='mx-[95px]'>
             <div className="py-9 pb-16 border-b border-[#333333] flex flex-col md:flex-row gap-6 md:gap-0 justify-between items-start md:items-center text-sm sm:text-base">
                 <img src={footLogo} alt="Logo" className="h-[63px] w-auto" />

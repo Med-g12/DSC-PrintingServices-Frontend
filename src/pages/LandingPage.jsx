@@ -17,7 +17,7 @@ function LandingPage() {
     }, 500, [searchText]);
 
     return (
-        <div className="relative z-0 min-h-screen w-full text-black bg-[#F1F3F7]">
+        <div className="relative z-0 min-h-screen w-full text-black bg-[#F1F3F7] ">
             <header className="text-center mt-[160px]">
                 <h1 style={{ fontFamily: 'Holtwood One SC, serif' }} className="tracking-wider text-3xl sm:text-4xl md:text-5xl font-bold text-black">
                     Welcome to <span className="text-[#FDE31E]">DSC</span>
