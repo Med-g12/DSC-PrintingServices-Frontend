@@ -34,5 +34,10 @@ return [
             'channel' => env('SLACK_BOT_USER_DEFAULT_CHANNEL'),
         ],
     ],
+    'pkge' => [
+        'api_key' => env('PKGE_API_KEY'),
+        'secret_key' => env('PKGE_SECRET_KEY'),
+        'webhook' => env('PKGE_WEBHOOK'),
+    ],
 
 ];

@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class OrdersModel extends Model
 {
     protected $table = 'orders_table';
+    protected $primaryKey = 'order_id';
 
     protected $fillable = [
         "discount_id",

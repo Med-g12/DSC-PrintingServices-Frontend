@@ -1,16 +1,15 @@
 <?php
 
 use Illuminate\Http\Request;
-use App\Models\ProductsModel;
+use GlennRaya\Xendivel\Xendivel;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
-use App\Http\Controllers\OrderController;
-use App\Http\Controllers\AdminModelController;
+use App\Http\Controllers\XenditController;
+use App\Http\Controllers\UserOrderController;
+use App\Http\Controllers\AdminOrderController;
 use App\Http\Controllers\ProductsModelController;
 
-// Route::get('/user', function (Request $request) {
-//     return $request->user();
-// })->middleware('auth:sanctum');
+
 
 // FIX THE URL OF LOGIN 
 
@@ -32,6 +31,40 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/getAllProducts/product/{id}', [ProductsModelController::class, 'viewProductDetails']);
 });
 
+//USERS ORDERS ROUTES
 Route::middleware('auth:sanctum')->group(function () {
-    Route::post('/place_order', [OrderController::class, 'ProductOrder']);
+    Route::post('/place_order', [UserOrderController::class, 'ProductOrder']);
 });
+
+//Admin Orders Management   
+Route::middleware('auth:sanctum')->group(function () {
+    Route::post('/confirm_payment/{orderId}', [AdminOrderController::class, 'confirmPayment']);
+});
+
+
+Route::post('/pay-via-ewallet', function (Request $request) {
+    $response = Xendivel::payWithEwallet($request)->getResponse();
+    return $response;
+});
+
+Route::post('/xendit/webhook', [XenditController::class, 'handleEwalletPayment']);
+
+
+Route::get('/get-ewallet-charge', function (Request $request) {
+    $response = Xendivel::getPayment('ewc_3703c7a9-10f2-416f-9c08-5cd000fdeb14', 'ewallet')
+        ->getResponse();
+
+    return $response;
+});
+
+
+// TO DO:
+// ADD MIDDLEWARE FOR ADMIN ORDERS MANAGEMENT
+// MIDDLEWARE ON USERS ORDERS
+// TOKEN ABILITIES ON SUB-ADMINS
+// PAYMENT CONFIRMATION ROUTE -
+// E-WALLET INTEGRATION - BUGS
+// SHIPPING API INTEGRATION - fix the integration of pkge.net third party
+// ORDER CANCELLATION ROUTE - 
+// MESSAGING SYSTEM
+// REFACTOR CODE WITH DESIGN PATTERNS AND BEST PRACTICES

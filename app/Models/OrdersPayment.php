@@ -9,7 +9,6 @@ class OrdersPayment extends Model
     protected $table = 'orders_payments_table';
 
     protected $fillable = [
-        "order_id",
         "payment_amount",
         "amount_paid",
         "payment_date",

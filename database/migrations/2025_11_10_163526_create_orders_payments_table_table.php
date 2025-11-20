@@ -17,6 +17,7 @@ return new class extends Migration {
             $table->double('amount_paid');
             $table->date('payment_date');
             $table->string('reference_number');
+            $table->timestamps();
         });
     }
 

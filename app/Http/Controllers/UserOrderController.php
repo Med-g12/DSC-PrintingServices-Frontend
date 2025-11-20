@@ -3,10 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\OrderRequest;
-use App\Servoces\UserProductOrder;
+use App\Http\Requests\PaymentRequest;
+use App\Services\UserProductOrder;
+use Faker\Provider\ar_EG\Payment;
 use Illuminate\Http\Request;
 
-class OrderController extends Controller
+class UserOrderController extends Controller
 {
     protected $orderService;
     public function __construct(UserProductOrder $orderService)
@@ -18,4 +20,7 @@ class OrderController extends Controller
     {
         return $this->orderService->placeOrder($orderRequest->validated());
     }
+
+
+
 }

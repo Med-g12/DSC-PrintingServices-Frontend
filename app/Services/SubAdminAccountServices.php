@@ -3,10 +3,11 @@
 namespace App\Services;
 
 use App\Models\SubAdminModel;
+use App\Interfaces\AuthServices;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 
-class SubAdminAccountServices
+class SubAdminAccountServices implements AuthServices
 {
     public function login(array $data): ?SubAdminModel
     {
@@ -17,6 +18,17 @@ class SubAdminAccountServices
                 return null;
             }
             return $userdata;
+        }
+        return null;
+    }
+
+
+    // ONLY THE SUPER ADMIN CAN REGISTER A SUB-ADMIN
+    public function register(array $data)
+    {
+        $user = SubAdminModel::create($data);
+        if ($user) {
+            return $user;
         }
         return null;
     }

@@ -15,7 +15,7 @@ return [
     */
 
     'default' => env('MAIL_MAILER', 'log'),
-
+    'queue_email' => env('QUEUE_EMAIL', false),
     /*
     |--------------------------------------------------------------------------
     | Mailer Configurations
