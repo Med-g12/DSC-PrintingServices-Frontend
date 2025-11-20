@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import navLogo from '../assets/dsclogo.png';
+import navLogo from "../assets/dsclogo.png";
+
 import sCart from '../assets/cart.svg';
 
 const Navbar = () => {
