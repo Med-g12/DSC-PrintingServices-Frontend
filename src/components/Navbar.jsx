@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+
 import { useNavigate, useLocation } from 'react-router-dom';
 import navLogo from "../assets/dscLogo.png";
 
@@ -7,6 +8,7 @@ import sCart from '../assets/cart.svg';
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
     const navigate = useNavigate();
+
     const location = useLocation();
 
     const navLinks = [

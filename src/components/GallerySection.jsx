@@ -23,7 +23,9 @@ const GallerySection = () => {
 
 	return (
 		<div className="py-10 flex flex-col items-center">
+
 			<div className="space-y-4 w-full">
+
 				{rows.map((row, rowIndex) => (
 					<div key={rowIndex} className="flex flex-col sm:flex-row gap-4 w-full h-auto sm:h-[355px]" >
 						{row.map((item, itmsIdx) => (

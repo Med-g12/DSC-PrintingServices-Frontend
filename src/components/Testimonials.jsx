@@ -7,6 +7,7 @@ import customerVl from '../assets/customerVl.png'
 const Testimonials = () => {
   return (
     <div>
+
         <h1 className="flex justify-center mt-10 mb-10 text-2xl sm:text-3xl md:text-4xl font-bold text-center px-4">What our Customers Say</h1>
 
         <div>

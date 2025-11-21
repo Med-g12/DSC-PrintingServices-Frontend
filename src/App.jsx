@@ -2,14 +2,15 @@ import React, { useState } from "react";
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { useDebounce } from "react-use";
 
-
+// Layouts
 import LandingLayout from "./layouts/LandingLayout";
 import CustomerDBLayout from "./layouts/CustomerDBLayout";
 import SubAdminDBLayout from "./layouts/SubAdminDBLayout.jsx";
 import SuperAdminDBLayout from "./layouts/SuperAdminDBLayout.jsx";
-import LoginNavBar from "./components/LoginNavBar.jsx";
 import LoginLayout from "./layouts/LoginLayout.jsx";
+import LoginNavBar from "./components/LoginNavBar.jsx";
 
+// Landing pages
 import LandingPage from "./pages/LandingPage";
 import StickerLP from "./pages/LPServices/Sticker.jsx";
 import DecalnWrapLP from "./pages/LPServices/DecalnWrap.jsx";
@@ -17,9 +18,12 @@ import SignageLP from "./pages/LPServices/Signage.jsx";
 import GraphicServicesLP from "./pages/LPServices/GraphicServices.jsx";
 import GiveawaysLP from "./pages/LPServices/Giveaways.jsx";
 import AboutUs from "./pages/AboutUs.jsx";
+
+// Auth pages
 import Login from "./pages/Login.jsx";
 import Register from "./pages/Register.jsx";
 
+// Customer pages
 import CustomerDashboard from "./pages/customer/CustomerDashboard.jsx";
 import CustomerInbox from "./pages/customer/CustomerInbox.jsx";
 import CustomerCart from "./pages/customer/CustomerCart.jsx";
@@ -30,6 +34,7 @@ import Signage from "./pages/customer/products/Signage.jsx";
 import GraphicServices from "./pages/customer/products/GraphicServices.jsx";
 import Giveaways from "./pages/customer/products/Giveaways.jsx";
 
+// SubAdmin pages
 import SubAdminDashboard from "./pages/subAdmin/SubAdminDashboard.jsx";
 import SubAdminInbox from "./pages/subAdmin/SubAdminInbox.jsx";
 import SubAdminOffers from "./pages/subAdmin/SubAdminOffers.jsx";
@@ -41,14 +46,13 @@ import SubAdminReports from "./pages/subAdmin/SubAdminReports.jsx";
 import SubAdminUsers from "./pages/subAdmin/SubAdminUsers.jsx";
 import SubAdminAccountSettings from "./pages/subAdmin/SubAdminAccountSettings.jsx";
 
+// SuperAdmin pages
 import SuperAdminDashboard from "./pages/superAdmin/SuperAdminDashboard.jsx";
 import SuperAdminOffers from "./pages/superAdmin/SuperAdminOffers.jsx";
 import SuperAdminOrders from "./pages/superAdmin/SuperAdminOrders.jsx";
 import SuperAdminProducts from "./pages/superAdmin/SuperAdminProducts.jsx";
 import SuperAdminSalesInvoice from "./pages/superAdmin/SuperAdminSalesInvoice.jsx";
 import SuperAdminUsers from "./pages/superAdmin/SuperAdminUsers.jsx";
-
-
 
 const AppContent = () => {
     const [searchText, setSearchText] = useState('');

@@ -1,3 +1,4 @@
+
 import React from 'react';
 import wrapImg from '../assets/wrapImg.png';
 import decalImg from '../assets/decalImg.png';
@@ -13,6 +14,7 @@ const TopProducts = () => {
     ];
 
     return (
+
         <div className="bg-white mb-[20px] rounded-xl w-full max-w-full overflow-hidden">
             <div className="flex justify-between border-b border-[#E1E1E1] p-4 font-bold">
                 <h2 className="text-lg">Top Products</h2>

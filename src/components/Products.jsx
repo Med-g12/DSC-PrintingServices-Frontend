@@ -1,4 +1,4 @@
-import React from 'react'
+
 import { categories } from './ProductsData.jsx';
 const Products = () => {
     
@@ -13,13 +13,14 @@ const Products = () => {
                         </a>
                     </div>
 
-
                     <div className="flex overflow-x-auto p-4 pb-[20px] custom-scroll gap-4 rounded-b-xl">
                         {category.items.map((item, idx) => (
                         <div key={idx} className="rounded-xl min-w-[360px] flex-shrink-0">
                             <img src={item.src} alt={item.objct} className="rounded-xl h-[320px] w-auto mb-3"/>
                             <p className="font-medium">{item.objct}</p>
+
                             <p className="text-[15px]">Price starts at Php {item.price}</p>
+
                             <button className="bg-[#FDE31E] border text-black font-semibold px-8 py-2 rounded-lg hover:bg-yellow-400 transition w-[360px] mt-4">Inquire now</button>
                         </div>
                         ))}
