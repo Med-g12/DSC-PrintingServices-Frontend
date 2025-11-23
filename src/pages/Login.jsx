@@ -88,7 +88,7 @@ const Login = () => {
 
                     <button
                         onClick={handleLogin}
-                        className="w-full bg-black text-white py-3 rounded-[100px] mt-10 font-bold cursor-pointer hover:bg-gray-800 transition"
+                        className="w-full bg-black text-white py-3 rounded-[100px] mt-5 font-bold cursor-pointer hover:bg-gray-800 transition"
                     >
                         Login
                     </button>
